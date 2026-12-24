@@ -43,6 +43,14 @@ iframe { width: 100%; flex: 1; border: none; background: #000; }
     <div class="tab" onclick="flt('arc',this)">🕹️ Arkada</div>
 </div>
 <div id="menu">
+    <div class="card" data-c="arc" onclick="go('g2048')"><div style="font-size:28px">🔢</div><b>2048 Pro</b><br><small style="color:#ffd54f" id="b-g2048">0</small></div>
+    <div class="card" data-c="arc" onclick="go('tetris')"><div style="font-size:28px">🟦</div><b>Neon Tetris</b><br><small style="color:#ffd54f" id="b-tetris">0</small></div>
+    <div class="card" data-c="arc" onclick="go('mine')"><div style="font-size:28px">💣</div><b>Mina Qidiruv</b><br><small style="color:#ffd54f" id="b-mine">0</small></div>
+    <div class="card" data-c="arc" onclick="go('xo')"><div style="font-size:28px">❌</div><b>X-O Duel</b><br><small style="color:#ffd54f" id="b-xo">0</small></div>
+    <div class="card" data-c="arc" onclick="go('mole')"><div style="font-size:28px">🐹</div><b>Tezkor Urish</b><br><small style="color:#ffd54f" id="b-mole">0</small></div>
+    <div class="card" data-c="arc" onclick="go('simon')"><div style="font-size:28px">🎹</div><b>Xotira Chiroq</b><br><small style="color:#ffd54f" id="b-simon">0</small></div>
+    <div class="card" data-c="cs" onclick="go('meteor')"><div style="font-size:28px">☄️</div><b>Meteor Rain</b><br><small style="color:#ffd54f" id="b-meteor">0</small></div>
+    <div class="card" data-c="race" onclick="go('jump')"><div style="font-size:28px">🦘</div><b>Cyber Jump</b><br><small style="color:#ffd54f" id="b-jump">0</small></div>
     <div class="card" data-c="love" onclick="go('bottle')"><div style="font-size:28px">🍾</div><b>Ko'p kishilik Shisha</b><br><small style="color:#ffd54f" id="b-bottle">2-20 kishi</small></div>
     <div class="card" data-c="love" onclick="go('nickgen')"><div style="font-size:28px">🏷️</div><b>Laqab Generator</b><br><small style="color:#ffd54f" id="b-nickgen">Juftlik</small></div>
     <div class="card" data-c="love" onclick="go('bottle')"><div style="font-size:28px">🍾</div><b>Ko'p kishilik Shisha</b><br><small style="color:#ffd54f" id="b-bottle">2-20 kishi</small></div>
@@ -119,7 +127,7 @@ function showLB() {
 function openExt() {
     ['menu','gbox','lb'].forEach(id=>document.getElementById(id).style.display='none');
     document.getElementById('ext').style.display='flex';
-    document.getElementById('extFrame').src = "https://html5games.com";
+    document.getElementById('extFrame').src = 'https://itch.io';
 }
 const c = document.getElementById('c'), ctx = c.getContext('2d');
 let cur='', loop, tmr, sc=0, over=false, tapFn=null, moveFn=null;
@@ -131,7 +139,7 @@ window.addEventListener('mousemove', e=>onAct(e,moveFn));
 function addSc(v) { sc=v; document.getElementById('sc').innerText=sc; if(sc>(db.b[cur]||0)) db.b[cur]=sc; }
 function home() { tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); document.getElementById('extFrame').src=''; ['gbox','lb','ext','over','domui'].forEach(id=>document.getElementById(id).style.display='none'); document.getElementById('menu').style.display='grid'; ui(); }
 function end() { if(over)return; over=true; tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); db.c+=Math.max(1,sc); let k=grp+'_'+uid; if(sc>=(db.lb[k]?.s||0)) db.lb[k]={n:uname,s:sc}; ui(); document.getElementById('fsc').innerText=sc; document.getElementById('over').style.display='flex'; }
-function go(t) { cur=t; over=false; addSc(0); ['menu','lb','ext','over','domui'].forEach(id=>document.getElementById(id).style.display='none'); c.style.display=['quiz','pair','math','wheel','truth','word','bottle','nickgen'].includes(t)?'none':'block'; document.getElementById('gbox').style.display='flex'; setTimeout(()=>{ window['g_'+t](); }, 40); }
+function go(t) { cur=t; over=false; addSc(0); ['menu','lb','ext','over','domui'].forEach(id=>document.getElementById(id).style.display='none'); c.style.display=['quiz','pair','math','wheel','truth','word','bottle','nickgen','g2048','mine','xo','mole','simon'].includes(t)?'none':'block'; document.getElementById('gbox').style.display='flex'; setTimeout(()=>{ window['g_'+t](); }, 40); }
 window.g_cs2 = window.g_sniper = () => {
     let bots=[{x:180,y:250,dx:cur==='sniper'?2.5:0}], left=30;
     tapFn=(x,y)=>{ bots.forEach((b,i)=>{ if(Math.hypot(x-b.x,y-b.y)<32){ addSc(sc+(Math.hypot(x-b.x,y-(b.y-10))<13?3:1)); bots[i]={x:Math.random()*260+50,y:Math.random()*300+100,dx:cur==='sniper'?(Math.random()-0.5)*5:0}; } }); };
@@ -276,8 +284,56 @@ window.g_nickgen = () => {
     window.genN=()=>{ document.getElementById('nres').innerText=nicks[Math.floor(Math.random()*nicks.length)]; addSc(sc+5); };
 };
 </script>
+<script>
+window.g_g2048 = () => {
+    let d=document.getElementById('domui'); d.style.display='block';
+    let grid=[2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0];
+    function draw(){
+        d.innerHTML=`<h3 style="color:#00e5ff;margin-bottom:8px">🔢 2048 (Yo'nalishni bosing)</h3><div style="display:grid;grid-template-columns:repeat(4,60px);gap:6px;justify-content:center;margin-bottom:10px">${grid.map(v=>`<div style="height:60px;background:${v?'#283593':'#161a2e'};border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">${v||''}</div>`).join('')}</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" onclick="mv(0)">⬅️</button><button class="btn" onclick="mv(1)">⬆️</button><button class="btn" onclick="mv(2)">⬇️</button><button class="btn" onclick="mv(3)">➡️</button></div>`;
+    }
+    window.mv=()=>{ let empty=grid.map((v,i)=>v===0?i:-1).filter(i=>i>=0); if(!empty.length)return end(); grid[empty[Math.floor(Math.random()*empty.length)]]=Math.random()>0.2?2:4; grid=grid.map((v,i)=>(i<15&&v&&v===grid[i+1])?(addSc(sc+v*2),grid[i+1]=0,v*2):v); draw(); };
+    draw();
+};
+window.g_mine = () => {
+    let d=document.getElementById('domui'); d.style.display='block';
+    let cells=Array.from({length:16},()=>Math.random()<0.22);
+    d.innerHTML=`<h3 style="color:#ffd54f;margin-bottom:10px">💣 Mina bosmang!</h3><div style="display:grid;grid-template-columns:repeat(4,62px);gap:6px;justify-content:center">${cells.map((m,i)=>`<button class="btn" style="height:62px;font-size:20px" onclick="chkM(this,${m})">⬜</button>`).join('')}</div>`;
+    window.chkM=(el,m)=>{ if(el.innerText!=='⬜')return; if(m){el.innerText='💥';setTimeout(end,400);}else{el.innerText='💎';addSc(sc+5);} };
+};
+window.g_xo = () => {
+    let d=document.getElementById('domui'); d.style.display='block'; let b=Array(9).fill('');
+    function draw(){ d.innerHTML=`<h3 style="color:#00e5ff;margin-bottom:10px">❌ X-O (Botga qarshi)</h3><div style="display:grid;grid-template-columns:repeat(3,75px);gap:8px;justify-content:center">${b.map((v,i)=>`<button class="btn" style="height:75px;font-size:28px" onclick="pxo(${i})">${v}</button>`).join('')}</div>`; }
+    window.pxo=(i)=>{ if(b[i])return; b[i]='❌'; addSc(sc+2); let em=b.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0); if(!em.length)return end(); b[em[Math.floor(Math.random()*em.length)]]='⭕'; draw(); };
+    draw();
+};
+window.g_mole = () => {
+    let d=document.getElementById('domui'); d.style.display='block'; let act=0;
+    tmr=setInterval(()=>{ if(over)return; act=Math.floor(Math.random()*9); d.innerHTML=`<h3 style="color:#00e676;margin-bottom:10px">🐹 Tez bosing!</h3><div style="display:grid;grid-template-columns:repeat(3,75px);gap:8px;justify-content:center">${Array.from({length:9},(_,i)=>`<button class="btn" style="height:75px;font-size:30px" onclick="hitM(${i})">${i===act?'🐹':'🕳️'}</button>`).join('')}</div>`; },750);
+    window.hitM=(i)=>{ if(i===act){addSc(sc+5);act=-1;} };
+};
+window.g_simon = () => {
+    let d=document.getElementById('domui'); d.style.display='block'; let cols=['🔴','🟢','🔵','🟡'], tgt=0;
+    function nextS(){ tgt=Math.floor(Math.random()*4); d.innerHTML=`<h3 style="margin-bottom:12px">Ko'rsatilgan rangni bosing: <span style="font-size:32px">${cols[tgt]}</span></h3><div style="display:flex;gap:10px;justify-content:center">${cols.map((c,i)=>`<button class="btn" style="font-size:32px;padding:15px" onclick="chkS(${i})">${c}</button>`).join('')}</div>`; }
+    window.chkS=(i)=>{ i===tgt?(addSc(sc+5),nextS()):end(); }; nextS();
+};
+window.g_tetris = () => {
+    let bx=150, by=40, st=[]; tapFn=(x)=>{ bx=x<180?Math.max(30,bx-30):Math.min(300,bx+30); };
+    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); by+=4; if(by>470){st.push({x:bx,y:470});by=40;addSc(sc+5);if(st.length>12)end();} ctx.fillStyle='#00e5ff'; ctx.fillRect(bx,by,30,30); ctx.fillStyle='#7c4dff'; st.forEach(s=>ctx.fillRect(s.x,s.y,30,30)); loop=requestAnimationFrame(run); })();
+};
+window.g_meteor = () => {
+    let px=180, ms=[], f=0; moveFn=tapFn=(x)=>{ px=x; };
+    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f++%18===0)ms.push({x:Math.random()*340+10,y:0}); ms.forEach((m,i)=>{ m.y+=5+sc*0.1; ctx.fillStyle='#ff9800'; ctx.beginPath(); ctx.arc(m.x,m.y,14,0,6.28); ctx.fill(); if(Math.hypot(px-m.x,470-m.y)<26)end(); if(m.y>520){ms.splice(i,1);addSc(sc+1);} }); ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(px,470,15,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
+};
+window.g_jump = () => {
+    let py=400, vy=-10, px=180; moveFn=tapFn=(x)=>{ px=x; };
+    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); vy+=0.4; py+=vy; if(py>480){vy=-11;addSc(sc+1);} ctx.fillStyle='#00e676'; ctx.fillRect(px-25,py,50,20); ctx.fillStyle='#fff'; ctx.fillRect(0,500,360,10); loop=requestAnimationFrame(run); })();
+};
+</script>
 </body>
 </html>
+
+
+
 
 
 
