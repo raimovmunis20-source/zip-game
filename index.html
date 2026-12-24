@@ -3,338 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIP Mega Arcade 1000+</title>
+<title>ZIP Pro Games</title>
 <script src="https://telegram.org"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; user-select: none; touch-action: manipulation; }
-body { background: #0a0c16; color: #fff; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-header { padding: 10px 12px; background: #14182b; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #262c4a; }
-.prof { display: flex; align-items: center; gap: 8px; }
-.av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#00e5ff,#ff4081); color: #000; display: flex; align-items: center; justify-content: center; font-weight: bold; overflow: hidden; }
+body { background: #0b0d17; color: #fff; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+header { padding: 12px 16px; background: #141829; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #252b48; }
+.prof { display: flex; align-items: center; gap: 10px; }
+.av { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#00e5ff,#7c4dff); display: flex; align-items: center; justify-content: center; font-weight: bold; overflow: hidden; }
 .av img { width: 100%; height: 100%; object-fit: cover; }
-.pill { background: #212642; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: bold; cursor: pointer; border: 1px solid #323a63; }
-.tabs { display: flex; gap: 5px; padding: 8px 10px; overflow-x: auto; scrollbar-width: none; }
-.tab { background: #171b30; color: #aaa; padding: 6px 11px; border-radius: 12px; font-size: 11px; white-space: nowrap; cursor: pointer; }
-.tab.active { background: #00e5ff; color: #000; font-weight: bold; }
-#menu { flex: 1; padding: 8px 10px 20px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
-.card { background: #161a2e; border: 1px solid #282f52; border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; }
+#menu { flex: 1; padding: 14px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.card { background: linear-gradient(145deg,#1b2038,#121526); border: 1px solid #2c3459; border-radius: 16px; padding: 18px 12px; text-align: center; cursor: pointer; transition: 0.15s; }
 .card:active { transform: scale(0.95); border-color: #00e5ff; }
-#gbox, #lb, #ext { display: none; flex: 1; position: relative; flex-direction: column; align-items: center; justify-content: center; }
-canvas { background: #0f1221; border: 2px solid #282f52; border-radius: 12px; max-width: 96vw; max-height: 80vh; }
-.hud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; z-index: 20; pointer-events: none; }
-.btn { pointer-events: auto; background: #282f52; border: none; color: #fff; padding: 7px 13px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-#over { display: none; position: absolute; inset: 0; background: rgba(6,8,15,0.92); flex-direction: column; align-items: center; justify-content: center; z-index: 30; gap: 12px; }
-.play { background: #00e676; color: #000; border: none; padding: 12px 26px; border-radius: 12px; font-size: 15px; font-weight: bold; }
-.row { display: flex; justify-content: space-between; width: 320px; padding: 9px 12px; background: #161a2e; margin: 4px 0; border-radius: 8px; font-size: 13px; }
-iframe { width: 100%; flex: 1; border: none; background: #000; }
+#gbox { display: none; flex: 1; position: relative; flex-direction: column; align-items: center; justify-content: center; }
+canvas { background: #0f1221; border: 2px solid #2c3459; border-radius: 14px; max-width: 96vw; max-height: 82vh; }
+.hud { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 20; pointer-events: none; }
+.btn { pointer-events: auto; background: #283054; border: none; color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+#over { display: none; position: absolute; inset: 0; background: rgba(7,9,16,0.93); flex-direction: column; align-items: center; justify-content: center; z-index: 30; gap: 14px; }
+.play { background: linear-gradient(90deg,#00e676,#00b0ff); color: #000; border: none; padding: 13px 30px; border-radius: 12px; font-size: 16px; font-weight: 800; }
 </style>
 </head>
 <body>
 <header>
-    <div class="prof"><div class="av" id="av">Z</div><div><b id="uname" style="font-size:13px">O'yinchi</b><br><small id="lvl" style="color:#00e5ff;font-size:10px">Daraja 1</small></div></div>
-    <div style="display:flex;gap:5px"><div class="pill" style="background:#7c4dff" onclick="openExt()">🌐 1000+</div><div class="pill" onclick="showLB()">🏆 Top</div><div class="pill">🪙 <span id="coins">0</span></div></div>
+    <div class="prof"><div class="av" id="av">Z</div><div><b id="uname" style="font-size:15px">O'yinchi</b><br><small style="color:#00e5ff">Reklamasiz PRO</small></div></div>
+    <div style="background:#1f2542;padding:6px 12px;border-radius:16px;font-weight:bold;font-size:13px">🏆 <span id="best">0</span></div>
 </header>
-<div class="tabs">
-    <div class="tab active" onclick="flt('all',this)">🔥 20 VIP</div>
-    <div class="tab" onclick="flt('cs',this)">🔫 CS2 / Jang</div>
-    <div class="tab" onclick="flt('love',this)">❤️ Sevishganlar</div>
-    <div class="tab" onclick="flt('race',this)">🏎️ Poyga</div>
-    <div class="tab" onclick="flt('sport',this)">⚽ Sport</div>
-    <div class="tab" onclick="flt('arc',this)">🕹️ Arkada</div>
-</div>
 <div id="menu">
-    <div class="card" data-c="arc" onclick="go('g2048')"><div style="font-size:28px">🔢</div><b>2048 Pro</b><br><small style="color:#ffd54f" id="b-g2048">0</small></div>
-    <div class="card" data-c="arc" onclick="go('tetris')"><div style="font-size:28px">🟦</div><b>Neon Tetris</b><br><small style="color:#ffd54f" id="b-tetris">0</small></div>
-    <div class="card" data-c="arc" onclick="go('mine')"><div style="font-size:28px">💣</div><b>Mina Qidiruv</b><br><small style="color:#ffd54f" id="b-mine">0</small></div>
-    <div class="card" data-c="arc" onclick="go('xo')"><div style="font-size:28px">❌</div><b>X-O Duel</b><br><small style="color:#ffd54f" id="b-xo">0</small></div>
-    <div class="card" data-c="arc" onclick="go('mole')"><div style="font-size:28px">🐹</div><b>Tezkor Urish</b><br><small style="color:#ffd54f" id="b-mole">0</small></div>
-    <div class="card" data-c="arc" onclick="go('simon')"><div style="font-size:28px">🎹</div><b>Xotira Chiroq</b><br><small style="color:#ffd54f" id="b-simon">0</small></div>
-    <div class="card" data-c="cs" onclick="go('meteor')"><div style="font-size:28px">☄️</div><b>Meteor Rain</b><br><small style="color:#ffd54f" id="b-meteor">0</small></div>
-    <div class="card" data-c="race" onclick="go('jump')"><div style="font-size:28px">🦘</div><b>Cyber Jump</b><br><small style="color:#ffd54f" id="b-jump">0</small></div>
-    <div class="card" data-c="love" onclick="go('bottle')"><div style="font-size:28px">🍾</div><b>Ko'p kishilik Shisha</b><br><small style="color:#ffd54f" id="b-bottle">2-20 kishi</small></div>
-    <div class="card" data-c="love" onclick="go('nickgen')"><div style="font-size:28px">🏷️</div><b>Laqab Generator</b><br><small style="color:#ffd54f" id="b-nickgen">Juftlik</small></div>
-    <div class="card" data-c="love" onclick="go('bottle')"><div style="font-size:28px">🍾</div><b>Ko'p kishilik Shisha</b><br><small style="color:#ffd54f" id="b-bottle">2-20 kishi</small></div>
-    <div class="card" data-c="love" onclick="go('nickgen')"><div style="font-size:28px">🏷️</div><b>Laqab Generator</b><br><small style="color:#ffd54f" id="b-nickgen">Juftlik</small></div>
-    <div class="card" data-c="love" onclick="go('cupid')"><div style="font-size:28px">💘</div><b>Amur O'qi</b><br><small style="color:#ffd54f" id="b-cupid">0</small></div>
-    <div class="card" data-c="love" onclick="go('wheel')"><div style="font-size:28px">🎡</div><b>Sevgi Ruletkasi</b><br><small style="color:#ffd54f" id="b-wheel">0</small></div>
-    <div class="card" data-c="love" onclick="go('truth')"><div style="font-size:28px">🔥</div><b>Haqiqat / Shart</b><br><small style="color:#ffd54f" id="b-truth">0</small></div>
-    <div class="card" data-c="love" onclick="go('word')"><div style="font-size:28px">🌹</div><b>Sevgi So'zi</b><br><small style="color:#ffd54f" id="b-word">0</small></div>
-    <div class="card" data-c="cs" onclick="go('cs2')"><div style="font-size:28px">🔫</div><b>CS2 Headshot</b><br><small style="color:#ffd54f" id="b-cs2">0</small></div>
-    <div class="card" data-c="cs" onclick="go('sniper')"><div style="font-size:28px">🎯</div><b>Sniper Elite</b><br><small style="color:#ffd54f" id="b-sniper">0</small></div>
-    <div class="card" data-c="cs" onclick="go('zombie')"><div style="font-size:28px">🧟</div><b>Zombie Wave</b><br><small style="color:#ffd54f" id="b-zombie">0</small></div>
-    <div class="card" data-c="cs" onclick="go('tank')"><div style="font-size:28px">🚜</div><b>Tank Battle</b><br><small style="color:#ffd54f" id="b-tank">0</small></div>
-    <div class="card" data-c="cs" onclick="go('war')"><div style="font-size:28px">🚀</div><b>Cosmic War</b><br><small style="color:#ffd54f" id="b-war">0</small></div>
-    <div class="card" data-c="love" onclick="go('love')"><div style="font-size:28px">💖</div><b>Love Catcher</b><br><small style="color:#ffd54f" id="b-love">0</small></div>
-    <div class="card" data-c="love" onclick="go('quiz')"><div style="font-size:28px">💞</div><b>Sevgi Testi</b><br><small style="color:#ffd54f" id="b-quiz">0%</small></div>
-    <div class="card" data-c="love" onclick="go('pair')"><div style="font-size:28px">💌</div><b>Juftlik Xotira</b><br><small style="color:#ffd54f" id="b-pair">0</small></div>
-    <div class="card" data-c="love" onclick="go('heart')"><div style="font-size:28px">💓</div><b>Yurak Zarbi</b><br><small style="color:#ffd54f" id="b-heart">0</small></div>
-    <div class="card" data-c="race" onclick="go('race')"><div style="font-size:28px">🏎️</div><b>Turbo Drift</b><br><small style="color:#ffd54f" id="b-race">0</small></div>
-    <div class="card" data-c="race" onclick="go('moto')"><div style="font-size:28px">🏍️</div><b>Moto Slalom</b><br><small style="color:#ffd54f" id="b-moto">0</small></div>
-    <div class="card" data-c="race" onclick="go('tunnel')"><div style="font-size:28px">🌀</div><b>Tunnel Rush</b><br><small style="color:#ffd54f" id="b-tunnel">0</small></div>
-    <div class="card" data-c="sport" onclick="go('pong')"><div style="font-size:28px">🏓</div><b>Cyber Pong</b><br><small style="color:#ffd54f" id="b-pong">0</small></div>
-    <div class="card" data-c="sport" onclick="go('foot')"><div style="font-size:28px">⚽</div><b>Penalty Kick</b><br><small style="color:#ffd54f" id="b-foot">0</small></div>
-    <div class="card" data-c="sport" onclick="go('basket')"><div style="font-size:28px">🏀</div><b>Street Dunk</b><br><small style="color:#ffd54f" id="b-basket">0</small></div>
-    <div class="card" data-c="arc" onclick="go('bird')"><div style="font-size:28px">🦅</div><b>Cyber Flappy</b><br><small style="color:#ffd54f" id="b-bird">0</small></div>
-    <div class="card" data-c="arc" onclick="go('stack')"><div style="font-size:28px">🏙️</div><b>Neon Stack</b><br><small style="color:#ffd54f" id="b-stack">0</small></div>
-    <div class="card" data-c="arc" onclick="go('brick')"><div style="font-size:28px">🧱</div><b>Brick Breaker</b><br><small style="color:#ffd54f" id="b-brick">0</small></div>
-    <div class="card" data-c="arc" onclick="go('snake')"><div style="font-size:28px">🐍</div><b>Neon Snake</b><br><small style="color:#ffd54f" id="b-snake">0</small></div>
-    <div class="card" data-c="arc" onclick="go('math')"><div style="font-size:28px">🧠</div><b>Tezkor Aql</b><br><small style="color:#ffd54f" id="b-math">0</small></div>
-</div>
-<div id="lb"><h3 style="color:#ffd54f;margin-bottom:10px">🏆 TOP REKORDLAR</h3><div id="lblist" style="max-height:65vh;overflow-y:auto"></div><button class="btn" style="margin-top:12px" onclick="home()">⬅️ Orqaga</button></div>
-<div id="ext">
-    <div style="width:100%;padding:8px 12px;background:#14182b;display:flex;justify-content:space-between;align-items:center"><button class="btn" onclick="home()">⬅️ VIP Menyu</button><span style="font-size:12px;color:#00e5ff">🌐 1000+ HTML5 O'yinlar</span></div>
-    <iframe id="extFrame" src="" allow="autoplay; fullscreen"></iframe>
+    <div class="card" onclick="start('cs2')"><div style="font-size:36px">🔫</div><b style="display:block;margin:6px 0">CS2 Aim Lab</b><small style="color:#aaa">Pro otishma mashqi</small></div>
+    <div class="card" onclick="start('duel')"><div style="font-size:36px">💞</div><b style="display:block;margin:6px 0">Juftlik Duell (2P)</b><small style="color:#ff80ab">1 ekranda 2 kishi</small></div>
+    <div class="card" onclick="start('race')"><div style="font-size:36px">🏎️</div><b style="display:block;margin:6px 0">Neon Highway</b><small style="color:#aaa">Tezkor poyga</small></div>
+    <div class="card" onclick="start('brick')"><div style="font-size:36px">🧱</div><b style="display:block;margin:6px 0">Arkanoid Pro</b><small style="color:#aaa">Bonusli bloklar</small></div>
+    <div class="card" onclick="start('snake')"><div style="font-size:36px">🐍</div><b style="display:block;margin:6px 0">Neon Snake</b><small style="color:#aaa">Silliq iloncha</small></div>
+    <div class="card" onclick="start('mem')"><div style="font-size:36px">🃏</div><b style="display:block;margin:6px 0">Xotira Kartasi</b><small style="color:#aaa">16 ta karta siri</small></div>
 </div>
 <div id="gbox">
     <div class="hud"><button class="btn" onclick="home()">⬅️ Menyu</button><div id="sc" style="font-size:26px;font-weight:bold">0</div></div>
-    <canvas id="c" width="360" height="520"></canvas>
-    <div id="domui" style="display:none;text-align:center;padding:16px;max-width:340px"></div>
-    <div id="over"><h2 style="color:#ff5252">O'YIN TUGADI!</h2><p>Natija: <b id="fsc" style="color:#00e5ff;font-size:22px">0</b></p><button class="play" onclick="go(cur)">🔄 Qayta</button><button class="btn" onclick="home()">Menyu</button></div>
+    <canvas id="c" width="360" height="540"></canvas>
+    <div id="dom" style="display:none;text-align:center"></div>
+    <div id="over"><h2 style="color:#ff5252">O'YIN TUGADI!</h2><p style="font-size:18px" id="resTxt">Natija: 0</p><button class="play" onclick="start(cur)">🔄 Yana o'ynash</button><button class="btn" onclick="home()">Menyu</button></div>
 </div>
 <script>
 const tg = window.Telegram?.WebApp;
-const grp = new URLSearchParams(location.search).get('chat') || 'global';
-let uname = "O'yinchi", uid = "u1";
 if (tg) {
     tg.ready(); tg.expand();
     if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
     const u = tg.initDataUnsafe?.user;
     if (u) {
-        uid = String(u.id); uname = u.first_name;
-        document.getElementById('uname').innerText = uname;
+        document.getElementById('uname').innerText = u.first_name;
         if (u.photo_url) document.getElementById('av').innerHTML = `<img src="${u.photo_url}">`;
-        else document.getElementById('av').innerText = uname[0];
+        else document.getElementById('av').innerText = u.first_name[0];
     }
 }
-let db = JSON.parse(localStorage.getItem('zip_vip20') || '{"c":0,"b":{},"lb":{}}');
-function ui() {
-    document.getElementById('coins').innerText = db.c;
-    document.getElementById('lvl').innerText = "Daraja " + (Math.floor(db.c/50)+1);
-    for (let k in db.b) { let e = document.getElementById('b-'+k); if(e) e.innerText = db.b[k]; }
-    localStorage.setItem('zip_vip20', JSON.stringify(db));
-}
-ui();
-function flt(c, el) {
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
-    document.querySelectorAll('.card').forEach(x=>x.style.display=(c==='all'||x.dataset.c===c)?'block':'none');
-}
-function showLB() {
-    ['menu','gbox','ext'].forEach(id=>document.getElementById(id).style.display='none');
-    document.getElementById('lb').style.display='flex';
-    let arr = Object.values(db.lb).sort((a,b)=>b.s-a.s);
-    document.getElementById('lblist').innerHTML = arr.length ? arr.map((x,i)=>`<div class="row"><span>${i+1}. <b>${x.n}</b></span><span style="color:#ffd54f">${x.s} ball</span></div>`).join('') : 'Hali rekord yoq';
-}
-function openExt() {
-    ['menu','gbox','lb'].forEach(id=>document.getElementById(id).style.display='none');
-    document.getElementById('ext').style.display='flex';
-    document.getElementById('extFrame').src = 'https://itch.io';
-}
+let best = Number(localStorage.getItem('zip_clean_best') || 0);
+document.getElementById('best').innerText = best;
 const c = document.getElementById('c'), ctx = c.getContext('2d');
 let cur='', loop, tmr, sc=0, over=false, tapFn=null, moveFn=null;
-function onAct(e, fn) { if(e.target.tagName==='BUTTON'||over||!fn)return; if(e.type.startsWith('touch'))e.preventDefault(); let t=e.touches?e.touches[0]:e, r=c.getBoundingClientRect(); fn((t.clientX-r.left)*(360/r.width),(t.clientY-r.top)*(520/r.height)); }
-window.addEventListener('touchstart', e=>onAct(e,tapFn), {passive:false});
-window.addEventListener('mousedown', e=>onAct(e,tapFn));
-window.addEventListener('touchmove', e=>onAct(e,moveFn), {passive:false});
-window.addEventListener('mousemove', e=>onAct(e,moveFn));
-function addSc(v) { sc=v; document.getElementById('sc').innerText=sc; if(sc>(db.b[cur]||0)) db.b[cur]=sc; }
-function home() { tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); document.getElementById('extFrame').src=''; ['gbox','lb','ext','over','domui'].forEach(id=>document.getElementById(id).style.display='none'); document.getElementById('menu').style.display='grid'; ui(); }
-function end() { if(over)return; over=true; tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); db.c+=Math.max(1,sc); let k=grp+'_'+uid; if(sc>=(db.lb[k]?.s||0)) db.lb[k]={n:uname,s:sc}; ui(); document.getElementById('fsc').innerText=sc; document.getElementById('over').style.display='flex'; }
-function go(t) { cur=t; over=false; addSc(0); ['menu','lb','ext','over','domui'].forEach(id=>document.getElementById(id).style.display='none'); c.style.display=['quiz','pair','math','wheel','truth','word','bottle','nickgen','g2048','mine','xo','mole','simon'].includes(t)?'none':'block'; document.getElementById('gbox').style.display='flex'; setTimeout(()=>{ window['g_'+t](); }, 40); }
-window.g_cs2 = window.g_sniper = () => {
-    let bots=[{x:180,y:250,dx:cur==='sniper'?2.5:0}], left=30;
-    tapFn=(x,y)=>{ bots.forEach((b,i)=>{ if(Math.hypot(x-b.x,y-b.y)<32){ addSc(sc+(Math.hypot(x-b.x,y-(b.y-10))<13?3:1)); bots[i]={x:Math.random()*260+50,y:Math.random()*300+100,dx:cur==='sniper'?(Math.random()-0.5)*5:0}; } }); };
-    tmr=setInterval(()=>{ if(!over && --left<=0) end(); },1000);
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); ctx.fillStyle='#ffd54f'; ctx.font='15px sans-serif'; ctx.fillText(`🔫 ${cur.toUpperCase()} | ⏳ ${left}s | Headshot +3`,15,45); bots.forEach(b=>{ b.x+=b.dx; if(b.x<40||b.x>320)b.dx*=-1; ctx.fillStyle='#ff9800'; ctx.beginPath(); ctx.arc(b.x,b.y+8,18,0,6.28); ctx.fill(); ctx.fillStyle='#ff1744'; ctx.beginPath(); ctx.arc(b.x,b.y-10,11,0,6.28); ctx.fill(); }); loop=requestAnimationFrame(run); })();
-};
-window.g_zombie = () => {
-    let zs=[], f=0;
-    tapFn=(x,y)=>{ zs.forEach((z,i)=>{ if(Math.hypot(x-z.x,y-z.y)<28){ zs.splice(i,1); addSc(sc+1); } }); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f++%Math.max(20,45-sc)===0) zs.push({x:Math.random()*280+40,y:40}); zs.forEach(z=>{ z.y+=1.8+sc*0.04; ctx.font='30px sans-serif'; ctx.fillText('🧟',z.x-15,z.y); if(z.y>480)end(); }); ctx.fillStyle='#ff1744'; ctx.fillRect(0,485,360,4); loop=requestAnimationFrame(run); })();
-};
-window.g_tank = window.g_war = () => {
-    let tx=180, bs=[], es=[], f=0; moveFn=tapFn=(x)=>{ tx=Math.max(25,Math.min(335,x)); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f%14===0) bs.push({x:tx,y:460}); if(f++%35===0) es.push({x:Math.random()*280+40,y:0}); ctx.fillStyle='#00e5ff'; bs.forEach((b,i)=>{ b.y-=8; ctx.fillRect(b.x-2,b.y,4,12); if(b.y<0)bs.splice(i,1); }); es.forEach((e,i)=>{ e.y+=3; ctx.fillStyle='#ff5252'; ctx.beginPath(); ctx.arc(e.x,e.y,18,0,6.28); ctx.fill(); bs.forEach((b,bi)=>{ if(Math.hypot(b.x-e.x,b.y-e.y)<22){es.splice(i,1);bs.splice(bi,1);addSc(sc+1);} }); if(e.y>490)end(); }); ctx.fillStyle='#00e676'; ctx.fillRect(tx-18,470,36,30); loop=requestAnimationFrame(run); })();
-};
-window.g_love = () => {
-    let px=180, it=[], f=0; moveFn=tapFn=(x)=>{ px=Math.max(30,Math.min(330,x)); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f++%24===0) it.push({x:Math.random()*300+30,y:0,bad:Math.random()<0.3}); it.forEach((o,i)=>{ o.y+=4; ctx.font='26px sans-serif'; ctx.fillText(o.bad?'💔':'💖',o.x-13,o.y); if(Math.hypot(px-o.x,470-o.y)<32){ it.splice(i,1); o.bad?end():addSc(sc+2); } }); ctx.font='36px sans-serif'; ctx.fillText('🥰',px-18,485); loop=requestAnimationFrame(run); })();
-};
-window.g_quiz = () => {
-    let q=document.getElementById('domui'); q.style.display='block';
-    q.innerHTML=`<h3 style="color:#ff4081">💞 Sevgi Mosligi</h3><p style="margin:15px 0">Juftingiz bilan qanchalik mossiz?</p><button class="play" onclick="addSc(Math.floor(Math.random()*15)+85);end()">Moslikni tekshirish</button>`;
-};
-window.g_pair = () => {
-    let d=document.getElementById('domui'); d.style.display='block'; let em=['❤️','💖','🌹','💍','❤️','💖','🌹','💍'].sort(()=>Math.random()-0.5), open=[], done=0;
-    d.innerHTML=`<h3 style="color:#ff80ab;margin-bottom:10px">💌 Juftini toping</h3><div style="display:grid;grid-template-columns:repeat(4,65px);gap:8px;justify-content:center">${em.map((e,i)=>`<button class="btn" style="height:65px;font-size:24px" onclick="flip(this,${i},'${e}')">❓</button>`).join('')}</div>`;
-    window.flip=(el,i,e)=>{ if(open.length===2||el.innerText!=='❓')return; el.innerText=e; open.push({el,e}); if(open.length===2){ setTimeout(()=>{ if(open[0].e===open[1].e){done+=2;addSc(sc+10);if(done===8)end();}else{open[0].el.innerText=open[1].el.innerText='❓';} open=[]; },400); } };
-};
-window.g_heart = () => {
-    let r=30, dr=2; tapFn=()=>{ if(r>55&&r<85){addSc(sc+5);}else end(); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); r+=dr; if(r>100||r<20)dr*=-1; ctx.strokeStyle='#00e676'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(180,260,70,0,6.28); ctx.stroke(); ctx.fillStyle='#ff4081'; ctx.beginPath(); ctx.arc(180,260,r,0,6.28); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='14px sans-serif'; ctx.fillText('Yashil chiziq ichida bosing!',95,430); loop=requestAnimationFrame(run); })();
-};
-window.g_race = window.g_moto = () => {
-    let l=1, xs=[80,180,280], cars=[], f=0; tapFn=(x)=>{ l=x<180?Math.max(0,l-1):Math.min(2,l+1); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f++%34===0) cars.push({l:Math.floor(Math.random()*3),y:-50}); cars.forEach((o,i)=>{ o.y+=5+sc*0.1; ctx.fillStyle='#ff1744'; ctx.fillRect(xs[o.l]-20,o.y,40,60); if(o.l===l && o.y>380 && o.y<480) end(); if(o.y>520){cars.splice(i,1);addSc(sc+1);} }); ctx.fillStyle='#00e5ff'; ctx.fillRect(xs[l]-20,420,40,60); loop=requestAnimationFrame(run); })();
-};
-window.g_tunnel = () => {
-    let px=180, wy=0, wx=100; moveFn=tapFn=(x)=>{ px=x; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); wy+=6; if(wy>520){wy=0;wx=Math.random()*200+20;addSc(sc+1);} ctx.fillStyle='#7c4dff'; ctx.fillRect(0,wy,wx,24); ctx.fillRect(wx+110,wy,360,24); if(wy>440&&wy<480&&(px<wx||px>wx+110))end(); ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(px,460,12,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_pong = () => {
-    let px=140, bx=180, by=260, vx=3.5, vy=4, ai=140; moveFn=tapFn=(x)=>{ px=Math.max(0,Math.min(280,x-40)); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); bx+=vx; by+=vy; if(bx<8||bx>352)vx*=-1; ai+=(bx-(ai+40))*0.08; if(by<65&&bx>ai&&bx<ai+80)vy=Math.abs(vy); if(by>475&&bx>px&&bx<px+80){vy=-Math.abs(vy)*1.03;addSc(sc+1);} if(by<0){by=260;vy=4;addSc(sc+3);} if(by>520)return end(); ctx.fillStyle='#ff5252'; ctx.fillRect(ai,45,80,12); ctx.fillStyle='#00e5ff'; ctx.fillRect(px,485,80,12); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,9,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_foot = window.g_basket = () => {
-    let bx=180, by=440, shoot=false, gx=140, gd=3; tapFn=()=>{ if(!shoot)shoot=true; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); gx+=gd; if(gx<40||gx>240)gd*=-1; ctx.fillStyle='#00e676'; ctx.fillRect(gx,80,80,14); if(shoot){ by-=12; if(by<95){ if(bx>gx&&bx<gx+80){addSc(sc+1);by=440;shoot=false;}else return end(); } } ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,14,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_bird = () => {
-    let y=240, v=-5, ps=[], f=0; tapFn=()=>{ v=-7; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); v+=0.4; y+=v; if(f++%90===0){let t=Math.random()*240+50; ps.push({x:360,t:t,b:t+135,p:false});} ctx.fillStyle='#00e676'; ps.forEach(p=>{ p.x-=3; ctx.fillRect(p.x,0,48,p.t); ctx.fillRect(p.x,p.b,48,520-p.b); if(72>p.x&&48<p.x+48&&(y-12<p.t||y+12>p.b))end(); if(!p.p&&p.x+48<60){p.p=true;addSc(sc+1);} }); if(y>520||y<0)end(); ctx.fillStyle='#ffd54f'; ctx.beginPath(); ctx.arc(60,y,14,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_stack = () => {
-    let b=[{x:90,y:480,w:180}], curB={x:0,y:450,w:180,d:3.5};
-    tapFn=()=>{ let p=b[b.length-1], df=curB.x-p.x; if(Math.abs(df)>=curB.w)return end(); curB.w-=Math.abs(df); if(df<0)curB.x=p.x; b.push({...curB}); addSc(sc+1); if(b.length>10)b.forEach(i=>i.y+=30); curB={x:0,y:b[b.length-1].y-30,w:curB.w,d:3.5+sc*0.15}; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); curB.x+=curB.d; if(curB.x+curB.w>360||curB.x<0)curB.d*=-1; ctx.fillStyle='#00e5ff'; b.forEach(i=>ctx.fillRect(i.x,i.y,i.w,26)); ctx.fillStyle='#ff4081'; ctx.fillRect(curB.x,curB.y,curB.w,26); loop=requestAnimationFrame(run); })();
-};
-window.g_brick = () => {
-    let px=135, bx=180, by=380, vx=3.5, vy=-4, br=[]; for(let r=0;r<4;r++)for(let col=0;col<6;col++)br.push({x:col*56+14,y:r*26+60,a:true});
-    moveFn=tapFn=(x)=>{ px=Math.max(0,Math.min(270,x-45)); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); bx+=vx; by+=vy; if(bx<8||bx>352)vx*=-1; if(by<50)vy*=-1; if(by>480&&bx>px&&bx<px+90)vy=-Math.abs(vy); if(by>520)return end(); br.forEach(o=>{ if(!o.a)return; ctx.fillStyle='#ff9800'; ctx.fillRect(o.x,o.y,50,18); if(bx>o.x&&bx<o.x+50&&by>o.y&&by<o.y+18){o.a=false;vy*=-1;addSc(sc+2);} }); ctx.fillStyle='#00e676'; ctx.fillRect(px,485,90,12); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,8,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_snake = () => {
-    let d={x:1,y:0}, b=[{x:10,y:10},{x:9,y:10}], fd={x:15,y:10}, f=0;
-    tapFn=(x,y)=>{ let h=b[0]; if(d.x!==0)d=y<h.y*18?{x:0,y:-1}:{x:0,y:1}; else d=x<h.x*18?{x:-1,y:0}:{x:1,y:0}; };
-    (function run(){ if(over)return; if(++f%7===0){ let nx=(b[0].x+d.x+20)%20, ny=(b[0].y+d.y+28)%28; if(b.some(s=>s.x===nx&&s.y===ny))return end(); b.unshift({x:nx,y:ny}); if(nx===fd.x&&ny===fd.y){addSc(sc+1);fd={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*25)+2};}else b.pop(); } ctx.clearRect(0,0,360,520); ctx.fillStyle='#ff4081'; ctx.fillRect(fd.x*18,fd.y*18,16,16); ctx.fillStyle='#00e676'; b.forEach(s=>ctx.fillRect(s.x*18,s.y*18,16,16)); loop=requestAnimationFrame(run); })();
-};
-window.g_math = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    function nextM(){ let a=Math.floor(Math.random()*20)+1, b=Math.floor(Math.random()*20)+1, ans=a+b, w=ans+(Math.random()>0.5?2:-3); d.innerHTML=`<h2 style="margin-bottom:15px">${a} + ${b} = ?</h2><div style="display:flex;gap:10px;justify-content:center"><button class="play" onclick="addSc(sc+5);nextM()">${ans}</button><button class="play" onclick="end()">${w}</button></div>`; }
-    window.nextM=nextM; nextM();
-};
-</script>
-<script>
-window.g_cupid = () => {
-    let hx=180, hd=3.5, ay=440, shoot=false;
-    tapFn=()=>{ if(!shoot) shoot=true; };
-    (function run(){
-        if(over) return;
-        ctx.clearRect(0,0,360,520);
-        hx+=hd; if(hx<40||hx>320) hd*=-1;
-        ctx.font='38px sans-serif'; ctx.fillText('💖', hx-19, 100);
-        if(shoot){
-            ay-=13;
-            if(ay<110){
-                if(Math.abs(180-hx)<32){ addSc(sc+5); ay=440; shoot=false; hd*=1.08; }
-                else return end();
+
+function act(e, fn) {
+    if (e.target.tagName==='BUTTON' || over || !fn) return;
+    if (e.type.startsWith('touch')) e.preventDefault();
+    let list = e.touches ? Array.from(e.touches) : [e];
+    let r = c.getBoundingClientRect();
+    list.forEach(t => fn((t.clientX-r.left)*(360/r.width), (t.clientY-r.top)*(540/r.height)));
+}
+window.addEventListener('touchstart', e=>act(e,tapFn), {passive:false});
+window.addEventListener('mousedown', e=>act(e,tapFn));
+window.addEventListener('touchmove', e=>act(e,moveFn), {passive:false});
+window.addEventListener('mousemove', e=>act(e,moveFn));
+
+function setSc(v) { sc=v; document.getElementById('sc').innerText=sc; if(sc>best){best=sc;localStorage.setItem('zip_clean_best',best);document.getElementById('best').innerText=best;} }
+function home() { tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); ['gbox','over','dom'].forEach(i=>document.getElementById(i).style.display='none'); document.getElementById('menu').style.display='grid'; }
+function end(msg) { over=true; tapFn=moveFn=null; clearInterval(tmr); cancelAnimationFrame(loop); document.getElementById('resTxt').innerText = msg || `Natija: ${sc} ball`; document.getElementById('over').style.display='flex'; }
+function start(t) { cur=t; over=false; setSc(0); ['menu','over','dom'].forEach(i=>document.getElementById(i).style.display='none'); c.style.display=t==='mem'?'none':'block'; document.getElementById('gbox').style.display='flex'; setTimeout(()=>window['g_'+t](), 40); }
+
+window.g_cs2 = () => {
+    let tgts=[{x:180,y:250,vx:2.5,vy:1.5}], shots=0, hits=0, left=30;
+    tapFn=(x,y)=>{
+        shots++;
+        tgts.forEach((b,i)=>{
+            if(Math.hypot(x-b.x,y-b.y)<30){
+                hits++; setSc(sc+(Math.hypot(x-b.x,y-(b.y-10))<12?3:1));
+                tgts[i]={x:Math.random()*260+50,y:Math.random()*300+100,vx:(Math.random()-0.5)*7,vy:(Math.random()-0.5)*5};
+                if(tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
             }
-        }
-        ctx.font='34px sans-serif'; ctx.fillText('💘', 163, ay);
+        });
+    };
+    tmr=setInterval(()=>{ if(!over && --left<=0) end(`Ball: ${sc} | Aniqlik: ${shots?Math.round(hits/shots*100):0}%`); },1000);
+    (function run(){
+        if(over)return; ctx.clearRect(0,0,360,540);
+        tgts.forEach(b=>{
+            b.x+=b.vx; b.y+=b.vy;
+            if(b.x<35||b.x>325)b.vx*=-1; if(b.y<80||b.y>480)b.vy*=-1;
+            ctx.fillStyle='#ff9800'; ctx.beginPath(); ctx.arc(b.x,b.y+8,18,0,6.28); ctx.fill();
+            ctx.fillStyle='#ff1744'; ctx.beginPath(); ctx.arc(b.x,b.y-10,11,0,6.28); ctx.fill();
+        });
+        ctx.fillStyle='#ffd54f'; ctx.font='bold 15px sans-serif'; ctx.fillText(`⏳ ${left}s | Headshot = +3`,16,46);
         loop=requestAnimationFrame(run);
     })();
 };
-window.g_wheel = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const tasks=["☕ Kofe olib berish","🍫 Shokolad sovg'a qilish","🎬 Birga kino ko'rish","💬 3 ta shirin maqtov aytish","🚶‍♂️ Kechki sayrga chiqish","📸 Birga rasmga tushish"];
-    d.innerHTML=`<h3 style="color:#ff4081">🎡 Sevgi Ruletkasi</h3><p id="wres" style="margin:18px 0;font-size:18px;color:#ffd54f">Tugmani bosing va shartni biling!</p><button class="play" onclick="spinW()">🎲 AYLANTIRISH</button>`;
-    window.spinW=()=>{ let t=tasks[Math.floor(Math.random()*tasks.length)]; document.getElementById('wres').innerText=t; addSc(sc+10); };
+
+window.g_duel = () => {
+    let p1x=180, p2x=180, s1=0, s2=0, hearts=[], left=30;
+    moveFn=tapFn=(x,y)=>{ if(y<270) p1x=Math.max(30,Math.min(330,x)); else p2x=Math.max(30,Math.min(330,x)); };
+    tmr=setInterval(()=>{
+        if(over)return;
+        hearts.push({x:Math.random()*300+30, y:270, vy:(Math.random()>0.5?1:-1)*3.5});
+        if(--left<=0) end(s1===s2 ? `Durrang! ${s1} : ${s2}` : (s1>s2 ? `1-O'yinchi (Tepa) yutdi! (${s1}:${s2})` : `2-O'yinchi (Past) yutdi! (${s2}:${s1})`));
+    }, 600);
+    (function run(){
+        if(over)return; ctx.clearRect(0,0,360,540);
+        ctx.strokeStyle='#ffffff33'; ctx.beginPath(); ctx.moveTo(0,270); ctx.lineTo(360,270); ctx.stroke();
+        hearts.forEach((h,i)=>{
+            h.y+=h.vy; ctx.font='26px sans-serif'; ctx.fillText('💖',h.x-13,h.y);
+            if(h.y<65 && Math.abs(h.x-p1x)<35){ s1++; hearts.splice(i,1); }
+            else if(h.y>475 && Math.abs(h.x-p2x)<35){ s2++; hearts.splice(i,1); }
+            else if(h.y<0||h.y>540) hearts.splice(i,1);
+        });
+        ctx.fillStyle='#ff4081'; ctx.fillRect(p1x-30,45,60,14);
+        ctx.fillStyle='#00e5ff'; ctx.fillRect(p2x-30,485,60,14);
+        ctx.fillStyle='#fff'; ctx.font='15px sans-serif'; ctx.fillText(`Tepa: ${s1} | Past: ${s2} | Vaqt: ${Math.ceil(left*0.6)}s`, 15, 265);
+        loop=requestAnimationFrame(run);
+    })();
 };
-window.g_truth = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const qs=["Birinchi uchrashuvimizdagi eng esda qolarli lahza?","Mening qaysi odatim senga ko'proq yoqadi?","Kelajakda birga qayerga sayohat qilishni xohlaysan?"];
-    const ds=["Hozir menga eng chiroyli tabassumingni yubor 😊","Menga 10 soniyalik ovozli xabar yoz 🎙️","Bugun menga biror shirinlik olib ber 🍰"];
-    d.innerHTML=`<h3 style="color:#ff80ab">🔥 Haqiqat yoki Shart</h3><p id="tdtxt" style="margin:18px 0;font-size:16px">Tanlang:</p><div style="display:flex;gap:10px;justify-content:center"><button class="play" onclick="pickTD(1)">😇 Haqiqat</button><button class="play" style="background:#ff4081;color:#fff" onclick="pickTD(2)">😈 Shart</button></div>`;
-    window.pickTD=(m)=>{ let arr=m===1?qs:ds; document.getElementById('tdtxt').innerText=arr[Math.floor(Math.random()*arr.length)]; addSc(sc+5); };
+
+window.g_race = () => {
+    let lane=1, xs=[75,180,285], cars=[], f=0, road=0;
+    tapFn=(x)=>{ lane = x<180 ? Math.max(0,lane-1) : Math.min(2,lane+1); };
+    (function run(){
+        if(over)return; ctx.clearRect(0,0,360,540);
+        road=(road+8)%40; ctx.strokeStyle='#ffffff33'; ctx.setLineDash([20,20]); ctx.lineDashOffset=-road;
+        ctx.beginPath(); ctx.moveTo(125,0); ctx.lineTo(125,540); ctx.moveTo(235,0); ctx.lineTo(235,540); ctx.stroke(); ctx.setLineDash([]);
+        if(f++%Math.max(22,45-sc)===0) cars.push({l:Math.floor(Math.random()*3),y:-70});
+        cars.forEach((o,i)=>{
+            o.y+=6+sc*0.15;
+            ctx.fillStyle='#ff1744'; ctx.fillRect(xs[o.l]-22,o.y,44,70);
+            if(o.l===lane && o.y+70>420 && o.y<490) end();
+            if(o.y>540){ cars.splice(i,1); setSc(sc+1); }
+        });
+        ctx.fillStyle='#00e5ff'; ctx.fillRect(xs[lane]-22,420,44,70);
+        loop=requestAnimationFrame(run);
+    })();
 };
-window.g_word = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const ws=[{w:"SEVGI",h:"V E S I G"},{w:"BAXT",h:"X T B A"},{w:"YURAK",h:"K A R U Y"},{w:"UCHRASHUV",h:"V U H S A R C H U"}];
-    function nextW(){
-        let item=ws[Math.floor(Math.random()*ws.length)];
-        d.innerHTML=`<h3 style="color:#ff80ab">🌹 Harflardan so'z tuzing</h3><h2 style="margin:15px 0;letter-spacing:4px;color:#00e5ff">${item.h}</h2><button class="play" onclick="addSc(sc+10);nextW()">✅ Topdim (${item.w})</button>`;
-    }
-    window.nextW=nextW; nextW();
+
+window.g_brick = () => {
+    let px=135, bx=180, by=400, vx=3.8, vy=-4.2, br=[];
+    for(let r=0;r<5;r++)for(let col=0;col<6;col++)br.push({x:col*56+14,y:r*26+65,a:true,c:`hsl(${r*55},85%,60%)`});
+    moveFn=tapFn=(x)=>{ px=Math.max(0,Math.min(270,x-45)); };
+    (function run(){
+        if(over)return; ctx.clearRect(0,0,360,540); bx+=vx; by+=vy;
+        if(bx<8||bx>352)vx*=-1; if(by<50)vy*=-1;
+        if(by>485 && bx>px && bx<px+90){ vy=-Math.abs(vy)*1.02; vx=((bx-(px+45))/45)*5; }
+        if(by>540)return end();
+        let rem=0;
+        br.forEach(o=>{
+            if(!o.a)return; rem++;
+            ctx.fillStyle=o.c; ctx.fillRect(o.x,o.y,50,18);
+            if(bx>o.x&&bx<o.x+50&&by>o.y&&by<o.y+18){ o.a=false; vy*=-1; setSc(sc+2); }
+        });
+        if(!rem) return end(`G'alaba! Natija: ${sc}`);
+        ctx.fillStyle='#00e676'; ctx.fillRect(px,495,90,12);
+        ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,8,0,6.28); ctx.fill();
+        loop=requestAnimationFrame(run);
+    })();
 };
-</script>
-<script>
-window.g_bottle = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const tasks=["Shirin maqtov aytsin ❤️","Kofe olib bersin ☕","Sirli savolga javob bersin 🔥","Laqab qo'ysin 🏷️","Qo'shiq kuylab bersin 🎤"];
-    d.innerHTML=`<h3 style="color:#00e5ff">🍾 Ko'p kishilik Shisha</h3><input id="plrs" placeholder="Ismlarni yozing: Ali, Vali, Zarina..." style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:none"><p id="bres" style="margin:12px 0;color:#ffd54f;font-size:16px">Ismlarni yozib aylantiring!</p><button class="play" onclick="spinB()">🔄 AYLANTIRISH</button>`;
-    window.spinB=()=>{ let arr=document.getElementById('plrs').value.split(',').map(x=>x.trim()).filter(Boolean); if(arr.length<2)return alert("Kamida 2 ta ism yozing!"); let p=arr[Math.floor(Math.random()*arr.length)]; let t=tasks[Math.floor(Math.random()*tasks.length)]; document.getElementById('bres').innerHTML=`🎯 Tushdi: <b>${p}</b><br>🔥 Vazifa: ${t}`; addSc(sc+5); };
+
+window.g_snake = () => {
+    let d={x:1,y:0}, b=[{x:10,y:10},{x:9,y:10},{x:8,y:10}], fd={x:15,y:10}, f=0;
+    tapFn=(x,y)=>{ let h=b[0]; if(d.x!==0)d=y<h.y*18?{x:0,y:-1}:{x:0,y:1}; else d=x<h.x*18?{x:-1,y:0}:{x:1,y:0}; };
+    (function run(){
+        if(over)return;
+        if(++f%Math.max(4,7-Math.floor(sc/5))===0){
+            let nx=(b[0].x+d.x+20)%20, ny=(b[0].y+d.y+30)%30;
+            if(b.some(s=>s.x===nx&&s.y===ny))return end();
+            b.unshift({x:nx,y:ny});
+            if(nx===fd.x&&ny===fd.y){ setSc(sc+1); fd={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*26)+2}; }
+            else b.pop();
+        }
+        ctx.clearRect(0,0,360,540);
+        ctx.fillStyle='#ff4081'; ctx.beginPath(); ctx.arc(fd.x*18+9,fd.y*18+9,8,0,6.28); ctx.fill();
+        b.forEach((s,i)=>{ ctx.fillStyle=i===0?'#00e5ff':'#00e676'; ctx.fillRect(s.x*18+1,s.y*18+1,16,16); });
+        loop=requestAnimationFrame(run);
+    })();
 };
-window.g_nickgen = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const nicks=["Shirintoyim 🍯","Qaysarcham 😈","Quyoshcham ☀️","Hayotim 💖","Erkatoyim 🧸","Yuragimning egasi 👑","Asalcham 🐝"];
-    d.innerHTML=`<h3 style="color:#ff4081">🏷️ Juftlik Laqab Tanlash</h3><p id="nres" style="margin:18px 0;font-size:20px;color:#00e5ff">Tugmani bosing!</p><button class="play" onclick="genN()">✨ LAQAB TOPISH</button>`;
-    window.genN=()=>{ document.getElementById('nres').innerText=nicks[Math.floor(Math.random()*nicks.length)]; addSc(sc+5); };
-};
-</script>
-<script>
-window.g_bottle = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const tasks=["Shirin maqtov aytsin ❤️","Kofe olib bersin ☕","Sirli savolga javob bersin 🔥","Laqab qo'ysin 🏷️","Qo'shiq kuylab bersin 🎤"];
-    d.innerHTML=`<h3 style="color:#00e5ff">🍾 Ko'p kishilik Shisha</h3><input id="plrs" placeholder="Ismlarni yozing: Ali, Vali, Zarina..." style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:none"><p id="bres" style="margin:12px 0;color:#ffd54f;font-size:16px">Ismlarni yozib aylantiring!</p><button class="play" onclick="spinB()">🔄 AYLANTIRISH</button>`;
-    window.spinB=()=>{ let arr=document.getElementById('plrs').value.split(',').map(x=>x.trim()).filter(Boolean); if(arr.length<2)return alert("Kamida 2 ta ism yozing!"); let p=arr[Math.floor(Math.random()*arr.length)]; let t=tasks[Math.floor(Math.random()*tasks.length)]; document.getElementById('bres').innerHTML=`🎯 Tushdi: <b>${p}</b><br>🔥 Vazifa: ${t}`; addSc(sc+5); };
-};
-window.g_nickgen = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    const nicks=["Shirintoyim 🍯","Qaysarcham 😈","Quyoshcham ☀️","Hayotim 💖","Erkatoyim 🧸","Yuragimning egasi 👑","Asalcham 🐝"];
-    d.innerHTML=`<h3 style="color:#ff4081">🏷️ Juftlik Laqab Tanlash</h3><p id="nres" style="margin:18px 0;font-size:20px;color:#00e5ff">Tugmani bosing!</p><button class="play" onclick="genN()">✨ LAQAB TOPISH</button>`;
-    window.genN=()=>{ document.getElementById('nres').innerText=nicks[Math.floor(Math.random()*nicks.length)]; addSc(sc+5); };
-};
-</script>
-<script>
-window.g_g2048 = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    let grid=[2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0];
-    function draw(){
-        d.innerHTML=`<h3 style="color:#00e5ff;margin-bottom:8px">🔢 2048 (Yo'nalishni bosing)</h3><div style="display:grid;grid-template-columns:repeat(4,60px);gap:6px;justify-content:center;margin-bottom:10px">${grid.map(v=>`<div style="height:60px;background:${v?'#283593':'#161a2e'};border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">${v||''}</div>`).join('')}</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" onclick="mv(0)">⬅️</button><button class="btn" onclick="mv(1)">⬆️</button><button class="btn" onclick="mv(2)">⬇️</button><button class="btn" onclick="mv(3)">➡️</button></div>`;
-    }
-    window.mv=()=>{ let empty=grid.map((v,i)=>v===0?i:-1).filter(i=>i>=0); if(!empty.length)return end(); grid[empty[Math.floor(Math.random()*empty.length)]]=Math.random()>0.2?2:4; grid=grid.map((v,i)=>(i<15&&v&&v===grid[i+1])?(addSc(sc+v*2),grid[i+1]=0,v*2):v); draw(); };
-    draw();
-};
-window.g_mine = () => {
-    let d=document.getElementById('domui'); d.style.display='block';
-    let cells=Array.from({length:16},()=>Math.random()<0.22);
-    d.innerHTML=`<h3 style="color:#ffd54f;margin-bottom:10px">💣 Mina bosmang!</h3><div style="display:grid;grid-template-columns:repeat(4,62px);gap:6px;justify-content:center">${cells.map((m,i)=>`<button class="btn" style="height:62px;font-size:20px" onclick="chkM(this,${m})">⬜</button>`).join('')}</div>`;
-    window.chkM=(el,m)=>{ if(el.innerText!=='⬜')return; if(m){el.innerText='💥';setTimeout(end,400);}else{el.innerText='💎';addSc(sc+5);} };
-};
-window.g_xo = () => {
-    let d=document.getElementById('domui'); d.style.display='block'; let b=Array(9).fill('');
-    function draw(){ d.innerHTML=`<h3 style="color:#00e5ff;margin-bottom:10px">❌ X-O (Botga qarshi)</h3><div style="display:grid;grid-template-columns:repeat(3,75px);gap:8px;justify-content:center">${b.map((v,i)=>`<button class="btn" style="height:75px;font-size:28px" onclick="pxo(${i})">${v}</button>`).join('')}</div>`; }
-    window.pxo=(i)=>{ if(b[i])return; b[i]='❌'; addSc(sc+2); let em=b.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0); if(!em.length)return end(); b[em[Math.floor(Math.random()*em.length)]]='⭕'; draw(); };
-    draw();
-};
-window.g_mole = () => {
-    let d=document.getElementById('domui'); d.style.display='block'; let act=0;
-    tmr=setInterval(()=>{ if(over)return; act=Math.floor(Math.random()*9); d.innerHTML=`<h3 style="color:#00e676;margin-bottom:10px">🐹 Tez bosing!</h3><div style="display:grid;grid-template-columns:repeat(3,75px);gap:8px;justify-content:center">${Array.from({length:9},(_,i)=>`<button class="btn" style="height:75px;font-size:30px" onclick="hitM(${i})">${i===act?'🐹':'🕳️'}</button>`).join('')}</div>`; },750);
-    window.hitM=(i)=>{ if(i===act){addSc(sc+5);act=-1;} };
-};
-window.g_simon = () => {
-    let d=document.getElementById('domui'); d.style.display='block'; let cols=['🔴','🟢','🔵','🟡'], tgt=0;
-    function nextS(){ tgt=Math.floor(Math.random()*4); d.innerHTML=`<h3 style="margin-bottom:12px">Ko'rsatilgan rangni bosing: <span style="font-size:32px">${cols[tgt]}</span></h3><div style="display:flex;gap:10px;justify-content:center">${cols.map((c,i)=>`<button class="btn" style="font-size:32px;padding:15px" onclick="chkS(${i})">${c}</button>`).join('')}</div>`; }
-    window.chkS=(i)=>{ i===tgt?(addSc(sc+5),nextS()):end(); }; nextS();
-};
-window.g_tetris = () => {
-    let bx=150, by=40, st=[]; tapFn=(x)=>{ bx=x<180?Math.max(30,bx-30):Math.min(300,bx+30); };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); by+=4; if(by>470){st.push({x:bx,y:470});by=40;addSc(sc+5);if(st.length>12)end();} ctx.fillStyle='#00e5ff'; ctx.fillRect(bx,by,30,30); ctx.fillStyle='#7c4dff'; st.forEach(s=>ctx.fillRect(s.x,s.y,30,30)); loop=requestAnimationFrame(run); })();
-};
-window.g_meteor = () => {
-    let px=180, ms=[], f=0; moveFn=tapFn=(x)=>{ px=x; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); if(f++%18===0)ms.push({x:Math.random()*340+10,y:0}); ms.forEach((m,i)=>{ m.y+=5+sc*0.1; ctx.fillStyle='#ff9800'; ctx.beginPath(); ctx.arc(m.x,m.y,14,0,6.28); ctx.fill(); if(Math.hypot(px-m.x,470-m.y)<26)end(); if(m.y>520){ms.splice(i,1);addSc(sc+1);} }); ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(px,470,15,0,6.28); ctx.fill(); loop=requestAnimationFrame(run); })();
-};
-window.g_jump = () => {
-    let py=400, vy=-10, px=180; moveFn=tapFn=(x)=>{ px=x; };
-    (function run(){ if(over)return; ctx.clearRect(0,0,360,520); vy+=0.4; py+=vy; if(py>480){vy=-11;addSc(sc+1);} ctx.fillStyle='#00e676'; ctx.fillRect(px-25,py,50,20); ctx.fillStyle='#fff'; ctx.fillRect(0,500,360,10); loop=requestAnimationFrame(run); })();
+
+window.g_mem = () => {
+    let d=document.getElementById('dom'); d.style.display='block';
+    let icons=['🔥','💎','🚀','👑','⚡','🎯','🍀','🦊','🔥','💎','🚀','👑','⚡','🎯','🍀','🦊'].sort(()=>Math.random()-0.5);
+    let open=[], done=0, tries=0;
+    d.innerHTML=`<h3 style="margin-bottom:12px">16 ta kartani juftlang</h3><div style="display:grid;grid-template-columns:repeat(4,72px);gap:8px">${icons.map((ic,i)=>`<button class="btn" style="height:72px;font-size:28px" onclick="opC(this,'${ic}')">❓</button>`).join('')}</div>`;
+    window.opC=(el,ic)=>{
+        if(open.length===2||el.innerText!=='❓')return;
+        el.innerText=ic; open.push({el,ic});
+        if(open.length===2){
+            tries++;
+            setTimeout(()=>{
+                if(open[0].ic===open[1].ic){ done+=2; setSc(sc+10); if(done===16) end(`Barchasi topildi! Urinishlar: ${tries}`); }
+                else { open[0].el.innerText=open[1].el.innerText='❓'; }
+                open=[];
+            }, 450);
+        }
+    };
 };
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
