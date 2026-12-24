@@ -6,105 +6,134 @@
 <title>Mega Game Arcade</title>
 <script src="https://telegram.org"></script>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; }
-body { background: #12121a; color: #fff; overflow: hidden; display: flex; flex-direction: column; height: 100vh; }
-header { padding: 15px; background: #1c1c28; display: flex; justify-content: space-between; align-items: center; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+html, body { background: #12121a; color: #fff; overflow: hidden; display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+header { padding: 12px 16px; background: #1c1c28; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
 .score-badge { background: #ff9800; color: #000; padding: 5px 12px; border-radius: 20px; font-weight: bold; }
 #menu { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 15px; justify-content: center; }
 .card { background: #252538; border: 1px solid #383854; border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 15px; cursor: pointer; }
-.card:active { transform: scale(0.96); }
-#game-box { display: none; flex: 1; position: relative; flex-direction: column; align-items: center; justify-content: center; }
-canvas { background: #181824; border-radius: 12px; max-width: 100%; }
-.top { position: absolute; top: 15px; left: 15px; right: 15px; display: flex; justify-content: space-between; z-index: 10; }
-.btn { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: bold; }
-#over { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.85); flex-direction: column; align-items: center; justify-content: center; z-index: 20; gap: 15px; }
-.play { background: #00e676; color: #000; border: none; padding: 14px 30px; border-radius: 12px; font-size: 18px; font-weight: bold; }
+.card:active { transform: scale(0.96); background: #2f2f46; }
+#game-box { display: none; flex: 1; position: relative; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
+canvas { background: #181824; border: 2px solid #2d2d44; border-radius: 12px; max-width: 95vw; max-height: 80vh; display: block; }
+.top { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 25; pointer-events: none; }
+.btn { pointer-events: auto; background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+#over { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.88); flex-direction: column; align-items: center; justify-content: center; z-index: 40; gap: 15px; }
+.play { background: #00e676; color: #000; border: none; padding: 14px 32px; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
 <header>
-    <div id="user" style="color:#00e5ff;font-weight:bold;">O'yinchi</div>
+    <div id="user" style="color:#00e5ff;font-weight:bold;">👤 O'yinchi</div>
     <div class="score-badge">Rekord: <span id="best">0</span></div>
 </header>
 <div id="menu">
-    <div class="card" onclick="start('flappy')"><span style="font-size:36px">🕊️</span><div><b>1. Laylak Parvozi</b><br><small style="color:#aaa">To'siqlardan o'ting</small></div></div>
+    <div class="card" onclick="start('flappy')"><span style="font-size:36px">🕊️</span><div><b>1. Laylak Parvozi</b><br><small style="color:#aaa">Ekranga bosib uchiring</small></div></div>
     <div class="card" onclick="start('tower')"><span style="font-size:36px">🏗️</span><div><b>2. Osmono'par Minora</b><br><small style="color:#aaa">Bloklarni ustma-ust qo'ying</small></div></div>
     <div class="card" onclick="start('tap')"><span style="font-size:36px">🎯</span><div><b>3. Tezkor Nishon</b><br><small style="color:#aaa">30 soniyada nishonni uring</small></div></div>
 </div>
 <div id="game-box">
     <div class="top"><button class="btn" onclick="menu()">⬅️ Menyu</button><div id="score" style="font-size:28px;font-weight:bold">0</div></div>
-    <canvas id="c" width="360" height="540"></canvas>
+    <canvas id="c" width="360" height="520"></canvas>
     <div id="over">
-        <h2 style="color:#ff5252">O'yin tugadi!</h2>
+        <h2 style="color:#ff5252;font-size:28px">O'yin tugadi!</h2>
         <p style="font-size:20px">Natija: <span id="fscore">0</span></p>
-        <button class="play" onclick="start(cur)">🔄 Qayta</button>
-        <button class="btn" onclick="menu()">Menyu</button>
+        <button class="play" onclick="start(cur)">🔄 Qayta o'ynash</button>
+        <button class="btn" onclick="menu()">Bosh menyu</button>
     </div>
 </div>
 <script>
-const tg = window.Telegram.WebApp; tg.expand();
-if (tg.initDataUnsafe?.user) document.getElementById('user').innerText = "👤 " + tg.initDataUnsafe.user.first_name;
-let best = localStorage.getItem('mb') || 0; document.getElementById('best').innerText = best;
+const tg = window.Telegram?.WebApp;
+if (tg) {
+    tg.ready();
+    tg.expand();
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    if (tg.initDataUnsafe?.user) document.getElementById('user').innerText = "👤 " + tg.initDataUnsafe.user.first_name;
+}
+let best = Number(localStorage.getItem('mb') || 0);
+document.getElementById('best').innerText = best;
 const c = document.getElementById('c'), ctx = c.getContext('2d');
-let cur = '', loopId, tmr, sc = 0, over = false;
+let cur = '', loopId, tmr, sc = 0, over = false, tapHandler = null;
+
+function bindInput(fn) {
+    tapHandler = fn;
+}
+function handleAction(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    if (over || !tapHandler) return;
+    if (e.type === 'touchstart') e.preventDefault();
+    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    tapHandler(clientX, clientY);
+}
+window.addEventListener('touchstart', handleAction, { passive: false });
+window.addEventListener('mousedown', handleAction);
+window.addEventListener('keydown', (e) => { if (e.code === 'Space' && tapHandler && !over) tapHandler(180, 260); });
 
 function setSc(v) {
     sc = v; document.getElementById('score').innerText = sc;
     if (sc > best) { best = sc; localStorage.setItem('mb', best); document.getElementById('best').innerText = best; }
 }
 function menu() {
+    tapHandler = null;
     clearInterval(tmr); cancelAnimationFrame(loopId);
     document.getElementById('game-box').style.display = 'none';
     document.getElementById('over').style.display = 'none';
     document.getElementById('menu').style.display = 'flex';
 }
 function end() {
-    over = true; clearInterval(tmr); cancelAnimationFrame(loopId);
+    over = true; tapHandler = null;
+    clearInterval(tmr); cancelAnimationFrame(loopId);
     document.getElementById('fscore').innerText = sc;
     document.getElementById('over').style.display = 'flex';
+    if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
 }
 function start(t) {
     cur = t; over = false; setSc(0);
     document.getElementById('menu').style.display = 'none';
     document.getElementById('over').style.display = 'none';
     document.getElementById('game-box').style.display = 'flex';
-    if (t === 'flappy') flappy();
-    if (t === 'tower') tower();
-    if (t === 'tap') tap();
+    setTimeout(() => {
+        if (t === 'flappy') flappy();
+        if (t === 'tower') tower();
+        if (t === 'tap') tap();
+    }, 50);
 }
 function flappy() {
-    let y = 250, v = 0, pipes = [], f = 0;
-    c.onpointerdown = () => { if (!over) v = -7.5; };
+    let y = 240, v = -5, pipes = [], f = 0;
+    bindInput(() => {
+        v = -7.2;
+        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    });
     function run() {
         if (over) return;
-        ctx.clearRect(0,0,360,540); v += 0.45; y += v;
-        if (f % 95 === 0) { let top = Math.random()*300 + 50; pipes.push({x:360, top:top, bot:top+135, p:false}); }
+        ctx.clearRect(0,0,360,520); v += 0.42; y += v;
+        if (f % 95 === 0) { let top = Math.random()*260 + 50; pipes.push({x:360, top:top, bot:top+140, p:false}); }
         ctx.fillStyle = '#00e676';
         pipes.forEach(p => {
-            p.x -= 2.8; ctx.fillRect(p.x,0,50,p.top); ctx.fillRect(p.x,p.bot,50,540-p.bot);
-            if (75 > p.x && 45 < p.x+50 && (y-15 < p.top || y+15 > p.bot)) end();
+            p.x -= 2.8; ctx.fillRect(p.x,0,50,p.top); ctx.fillRect(p.x,p.bot,50,520-p.bot);
+            if (75 > p.x && 45 < p.x+50 && (y-14 < p.top || y+14 > p.bot)) end();
             if (!p.p && p.x+50 < 60) { p.p = true; setSc(sc+1); }
         });
-        if (y > 540 || y < 0) end();
+        if (y > 520 || y < 0) end();
         ctx.fillStyle = '#ffeb3b'; ctx.beginPath(); ctx.arc(60,y,15,0,6.28); ctx.fill();
         f++; loopId = requestAnimationFrame(run);
     }
     run();
 }
 function tower() {
-    let b = [{x:100,y:500,w:160,c:'#00e5ff'}], curB = {x:0,y:470,w:160,d:3.5,c:'#ff4081'};
-    c.onpointerdown = () => {
-        if (over) return;
+    let b = [{x:100,y:480,w:160,c:'#00e5ff'}], curB = {x:0,y:450,w:160,d:3.5,c:'#ff4081'};
+    bindInput(() => {
         let prev = b[b.length-1], diff = curB.x - prev.x;
         if (Math.abs(diff) >= curB.w) return end();
         curB.w -= Math.abs(diff); if (diff < 0) curB.x = prev.x;
         b.push({...curB}); setSc(sc+1);
+        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
         if (b.length > 10) b.forEach(i => i.y += 30);
         curB = {x:0, y:b[b.length-1].y-30, w:curB.w, d:(3.5+sc*0.15)*(Math.random()>0.5?1:-1), c:`hsl(${(sc*25)%360},80%,60%)`};
-    };
+    });
     function run() {
         if (over) return;
-        ctx.clearRect(0,0,360,540); curB.x += curB.d;
+        ctx.clearRect(0,0,360,520); curB.x += curB.d;
         if (curB.x + curB.w > 360 || curB.x < 0) curB.d *= -1;
         b.forEach(i => { ctx.fillStyle = i.c; ctx.fillRect(i.x,i.y,i.w,30); });
         ctx.fillStyle = curB.c; ctx.fillRect(curB.x,curB.y,curB.w,30);
@@ -113,21 +142,25 @@ function tower() {
     run();
 }
 function tap() {
-    let tgObj = {x:180,y:270,r:32}, left = 30;
-    c.onpointerdown = (e) => {
-        if (over) return;
-        let r = c.getBoundingClientRect(), x = (e.clientX-r.left)*(360/r.width), y = (e.clientY-r.top)*(540/r.height);
-        if (Math.hypot(x-tgObj.x, y-tgObj.y) <= tgObj.r+10) {
-            setSc(sc+1); tgObj.x = Math.random()*280+40; tgObj.y = Math.random()*420+70;
+    let tgObj = {x:180,y:260,r:34}, left = 30;
+    bindInput((cx, cy) => {
+        let r = c.getBoundingClientRect();
+        let x = (cx - r.left) * (360 / r.width);
+        let y = (cy - r.top) * (520 / r.height);
+        if (Math.hypot(x - tgObj.x, y - tgObj.y) <= tgObj.r + 15) {
+            setSc(sc+1);
+            tgObj.x = Math.random()*270 + 45;
+            tgObj.y = Math.random()*380 + 80;
+            if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
-    };
+    });
     tmr = setInterval(() => { if (!over && --left <= 0) end(); }, 1000);
     function run() {
         if (over) return;
-        ctx.clearRect(0,0,360,540);
+        ctx.clearRect(0,0,360,520);
         ctx.fillStyle = '#fff'; ctx.font = '18px sans-serif'; ctx.fillText(`⏳ Vaqt: ${left}s`, 20, 48);
         ctx.fillStyle = '#ff5252'; ctx.beginPath(); ctx.arc(tgObj.x,tgObj.y,tgObj.r,0,6.28); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tgObj.x,tgObj.y,12,0,6.28); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tgObj.x,tgObj.y,13,0,6.28); ctx.fill();
         loopId = requestAnimationFrame(run);
     }
     run();
